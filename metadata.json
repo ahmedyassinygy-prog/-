@@ -1,0 +1,6 @@
+{
+  "name": "المتجر الذكي — نظام إدارة المخزون واللايف والشحن",
+  "description": "منظومة عربية متكاملة لإدارة المنتجات والمشتريات والمبيعات وطلبات البث المباشر والشحن والفواتير.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

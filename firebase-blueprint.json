@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "Counter": {
+      "title": "Counter",
+      "description": "Atomic sequential ID counter per collection.",
+      "type": "object",
+      "properties": {
+        "nextId": { "type": "number", "description": "Next sequential integer ID" }
+      },
+      "required": ["nextId"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Application user profile and RBAC role assignment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "sales", "warehouse", "accountant", "viewer"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "email", "name", "role", "isActive", "createdAt", "updatedAt"]
+    },
+    "RolePermission": {
+      "title": "RolePermission",
+      "description": "Configurable permission list for each RBAC role.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin", "sales", "warehouse", "accountant", "viewer"] },
+        "labelAr": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "permissions": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "labelAr", "permissions", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory product master record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "shortCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "supplier": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "lastPurchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "openingStock": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "code", "shortCode", "name", "category", "supplier",
+        "lastPurchasePrice", "sellingPrice", "openingStock", "reorderLevel",
+        "isActive", "createdAt", "updatedAt"
+      ]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Immutable stock purchase record with price variance tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "purchaseDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "supplier": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "previousCost": { "type": "number" },
+        "priceDiff": { "type": "number" },
+        "priceAlert": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "purchaseDate", "supplier", "productId", "quantity", "unitCost",
+        "totalCost", "previousCost", "priceDiff", "priceAlert", "notes",
+        "createdByUid", "createdByName", "createdAt"
+      ]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Sales transaction record with atomic stockApplied tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "saleDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "number" },
+        "quantity": { "type": "number" },
+        "listPrice": { "type": "number" },
+        "actualPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "profit": { "type": "number" },
+        "paymentMethod": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["مسودة", "مكتملة", "مرتجع", "ملغاة"] },
+        "stockApplied": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "saleDate", "sellerName", "productId", "quantity", "listPrice",
+        "actualPrice", "totalAmount", "unitCost", "profit", "paymentMethod",
+        "status", "stockApplied", "notes", "createdByUid", "createdAt", "updatedAt"
+      ]
+    },
+    "LiveOrder": {
+      "title": "LiveOrder",
+      "description": "Live broadcast order with payment, fulfillment, closing, and invoice links.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "orderDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "recordedAt": { "type": "string", "format": "date-time" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "productId": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "status": { "type": "string", "enum": ["جديد", "تم الدفع", "في الانتظار", "مكتمل", "مرتجع", "ملغى"] },
+        "stockApplied": { "type": "number" },
+        "fulfillmentStatus": { "type": "string", "enum": ["جاهز", "تم التغليف", "تم الشحن", "تم التسليم", "مشكلة"] },
+        "fulfillmentNotes": { "type": "string", "maxLength": 500 },
+        "isArchived": { "type": "boolean" },
+        "closingId": { "type": "number" },
+        "invoiceId": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "orderDate", "recordedAt", "customerName", "productId",
+        "quantity", "unitPrice", "totalAmount", "unitCost", "status", "stockApplied",
+        "fulfillmentStatus", "fulfillmentNotes", "isArchived", "closingId", "invoiceId",
+        "notes", "createdByUid", "createdByName", "updatedAt"
+      ]
+    },
+    "LiveClosing": {
+      "title": "LiveClosing",
+      "description": "Daily live broadcast closing log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "closingDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "closedAt": { "type": "string", "format": "date-time" },
+        "closedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "closedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "paidOrdersCount": { "type": "number" },
+        "pendingOrdersCount": { "type": "number" },
+        "totalPaidAmount": { "type": "number" },
+        "isOverride": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 }
+      },
+      "required": [
+        "id", "closingDate", "closedAt", "closedByUid", "closedByName",
+        "paidOrdersCount", "pendingOrdersCount", "totalPaidAmount", "isOverride", "notes"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Locked customer invoice generated from paid live orders.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "finalTotal": { "type": "number" },
+        "isLocked": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "invoiceNumber", "customerName", "subtotal", "discount",
+        "shippingCost", "finalTotal", "isLocked", "notes", "createdByUid",
+        "createdByName", "createdAt", "updatedAt"
+      ]
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Line item belonging to an Invoice.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "invoiceId": { "type": "number" },
+        "liveOrderId": { "type": "number" },
+        "productId": { "type": "number" },
+        "productCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "lineTotal": { "type": "number" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "invoiceId", "liveOrderId", "productId", "productCode",
+        "productName", "quantity", "unitPrice", "lineTotal", "createdByUid", "createdAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity audit trail.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "entityType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "details": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorName", "action", "entityType", "entityId", "details", "createdAt"]
+    },
+    "ImportBackup": {
+      "title": "ImportBackup",
+      "description": "Pre-import product snapshot backup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "number" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["append", "replace"] },
+        "rowCount": { "type": "number" },
+        "snapshotJson": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "createdByUid", "createdByName", "mode", "rowCount", "snapshotJson", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/counters/{counterId}": {
+      "schema": { "$ref": "#/entities/Counter" },
+      "description": "Sequential numeric ID counters per collection."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles and RBAC roles."
+    },
+    "/role_permissions/{roleId}": {
+      "schema": { "$ref": "#/entities/RolePermission" },
+      "description": "Configurable permission definitions per role."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventory products."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Purchase entries."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Sales entries."
+    },
+    "/live_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/LiveOrder" },
+      "description": "Live orders and fulfillment status."
+    },
+    "/live_closings/{closingId}": {
+      "schema": { "$ref": "#/entities/LiveClosing" },
+      "description": "Daily live broadcast closings."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Customer invoices."
+    },
+    "/invoice_items/{itemId}": {
+      "schema": { "$ref": "#/entities/InvoiceItem" },
+      "description": "Invoice line items."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Audit logs."
+    },
+    "/import_backups/{backupId}": {
+      "schema": { "$ref": "#/entities/ImportBackup" },
+      "description": "Pre-import backups."
+    }
+  }
+}
